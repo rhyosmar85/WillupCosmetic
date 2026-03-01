@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Willup Cosmetic | Professional Beauty Brands</title>
+  <meta name="description" content="Willup Cosmetic distributes professional beauty and haircare brands: Abril Nature, Recamler, RG Cosmetic, Gentleman Republic, Alfaparf." />
+
+  <style>
+    :root{
+      /* GOLD THEME */
+      --bg:#070708;
+      --surface:#0b0c10;
+      --surface2:#0f1117;
+      --text:#fbf7ef;
+
+      --muted:rgba(251,247,239,.74);
+      --muted2:rgba(251,247,239,.58);
+      --line:rgba(251,247,239,.12);
+
+      --gold:#d4af37;      /* classic gold */
+      --gold2:#f0d27a;     /* light gold */
+      --gold3:#a67c00;     /* deep gold */
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1200px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(900px 520px at 18% 12%, rgba(212,175,55,.18), transparent 60%),
+        radial-gradient(820px 520px at 80% 0%, rgba(240,210,122,.12), transparent 60%),
+        radial-gradient(700px 520px at 85% 80%, rgba(166,124,0,.10), transparent 62%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; height:auto; display:block; }
+
+    .container{ width:min(var(--max), calc(100% - 48px)); margin-inline:auto; }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px;
+      border:1px solid var(--line);
+      background:rgba(251,247,239,.04);
+      border-radius:999px;
+      color:var(--muted);
+      backdrop-filter: blur(10px);
+    }
+    .pill-dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      box-shadow: 0 0 0 6px rgba(212,175,55,.10);
+    }
+
+    /* NAV */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background:rgba(7,7,8,.62);
+      border-bottom:1px solid rgba(251,247,239,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:18px;
+    }
+    .brandmark{
+      display:flex; align-items:center; gap:12px; min-width:max-content;
+    }
+
+    /* Use your logo image here:
+       Put the image in the same folder as this HTML and name it: willup-logo.jpg
+       Or change the src below to your actual file name. */
+    .logo-img{
+      width:46px; height:46px;
+      border-radius:14px;
+      border:1px solid rgba(240,210,122,.25);
+      box-shadow: 0 18px 45px rgba(212,175,55,.18);
+      object-fit:cover;
+      background:#0a0a0c;
+    }
+
+    .brandmark strong{ font-size:14px; letter-spacing:.14em; text-transform:uppercase; }
+    .brandmark span{ display:block; font-size:12px; color:var(--muted2); margin-top:2px; letter-spacing:.02em; }
+
+    nav ul{
+      list-style:none; padding:0; margin:0;
+      display:flex; gap:18px; align-items:center;
+    }
+    nav a{
+      display:inline-flex; padding:10px 10px;
+      color:var(--muted);
+      border-radius:12px;
+      transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+      border:1px solid transparent;
+    }
+    nav a:hover{
+      background:rgba(251,247,239,.06);
+      color:var(--text);
+      transform: translateY(-1px);
+      border-color: rgba(240,210,122,.14);
+    }
+
+    .nav-cta{ display:flex; gap:10px; align-items:center; min-width:max-content; }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid rgba(240,210,122,.20);
+      background:rgba(251,247,239,.05);
+      color:var(--text);
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      cursor:pointer;
+      user-select:none;
+      font-weight:650;
+    }
+    .btn:hover{ transform: translateY(-1px); background:rgba(251,247,239,.07); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    .btn-primary{
+      border:1px solid rgba(240,210,122,.55);
+      background: linear-gradient(135deg, rgba(240,210,122,.95), rgba(212,175,55,.85), rgba(166,124,0,.75));
+      color:#101010;
+    }
+    .btn-primary:hover{ box-shadow: 0 18px 55px rgba(212,175,55,.22); }
+
+    .burger{
+      display:none;
+      width:44px; height:44px;
+      border-radius:14px;
+      border:1px solid rgba(240,210,122,.18);
+      background:rgba(251,247,239,.05);
+      color:var(--text);
+      cursor:pointer;
+    }
+    .burger svg{ width:20px; height:20px; margin:auto; display:block; }
+
+    .mobile{
+      display:none;
+      border-top:1px solid rgba(251,247,239,.08);
+      padding:10px 0 16px;
+    }
+    .mobile a{
+      display:flex; padding:12px 10px;
+      border-radius:14px;
+      color:var(--muted);
+      border:1px solid transparent;
+    }
+    .mobile a:hover{
+      background:rgba(251,247,239,.06);
+      color:var(--text);
+      border-color: rgba(240,210,122,.14);
+    }
+
+    /* HERO */
+    .hero{ padding:64px 0 28px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:30px;
+      align-items:stretch;
+    }
+    .hero h1{
+      margin:14px 0 10px;
+      font-size: clamp(34px, 4.6vw, 58px);
+      line-height:1.02;
+      letter-spacing:-.02em;
+    }
+    .hero p{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size: clamp(15px, 1.35vw, 18px);
+      max-width: 60ch;
+    }
+    .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+    .sub-actions{
+      display:flex; gap:16px; flex-wrap:wrap; margin-top:16px; color:var(--muted2);
+      font-size:13px;
+    }
+    .sub-actions a{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border:1px solid rgba(240,210,122,.16);
+      background:rgba(251,247,239,.03);
+      border-radius:14px;
+    }
+    .sub-actions a:hover{ background:rgba(251,247,239,.06); color:var(--text); }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(251,247,239,.06), rgba(251,247,239,.02));
+      border:1px solid rgba(240,210,122,.16);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(650px 260px at 20% 15%, rgba(212,175,55,.22), transparent 60%),
+        radial-gradient(520px 240px at 85% 20%, rgba(240,210,122,.16), transparent 62%),
+        radial-gradient(520px 260px at 70% 92%, rgba(166,124,0,.10), transparent 62%);
+      pointer-events:none;
+    }
+    .hero-card-inner{
+      position:relative;
+      padding:22px;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .hero-logo{
+      display:flex; align-items:center; gap:12px;
+      padding:14px;
+      border-radius:18px;
+      border:1px solid rgba(240,210,122,.16);
+      background:rgba(0,0,0,.18);
+    }
+    .hero-logo img{
+      width:54px; height:54px; border-radius:16px;
+      border:1px solid rgba(240,210,122,.22);
+      object-fit:cover;
+    }
+    .hero-logo strong{ letter-spacing:.14em; text-transform:uppercase; font-size:12px; }
+    .hero-logo span{ display:block; margin-top:4px; color:var(--muted2); font-size:12px; }
+
+    .stat-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .stat{
+      padding:14px;
+      border-radius:18px;
+      border:1px solid rgba(240,210,122,.14);
+      background:rgba(0,0,0,.18);
+    }
+    .stat strong{ display:block; font-size:20px; letter-spacing:-.01em; }
+    .stat span{ display:block; margin-top:6px; color:var(--muted2); font-size:12px; }
+
+    .mini-list{
+      display:grid; gap:10px;
+      padding:14px;
+      border-radius:18px;
+      border:1px solid rgba(240,210,122,.14);
+      background:rgba(0,0,0,.18);
+    }
+    .mini-item{
+      display:flex; align-items:flex-start; gap:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .check{
+      width:18px; height:18px; border-radius:7px;
+      background:linear-gradient(135deg, rgba(240,210,122,.95), rgba(212,175,55,.85), rgba(166,124,0,.70));
+      display:inline-flex; align-items:center; justify-content:center;
+      color:#121212; font-weight:900; flex:0 0 auto;
+      box-shadow: 0 10px 30px rgba(212,175,55,.12);
+    }
+
+    /* SECTIONS */
+    section{ padding:56px 0; }
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:18px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size: clamp(22px, 2.4vw, 30px);
+      letter-spacing:-.01em;
+    }
+    .section-head p{ margin:0; color:var(--muted); max-width: 70ch; }
+    .grid{ display:grid; grid-template-columns: repeat(12, 1fr); gap:16px; }
+    .card{
+      border-radius: var(--radius2);
+      border:1px solid rgba(240,210,122,.14);
+      background: linear-gradient(180deg, rgba(251,247,239,.06), rgba(251,247,239,.02));
+      box-shadow: 0 18px 40px rgba(0,0,0,.28);
+    }
+    .card.pad{ padding:18px; }
+    .muted{ color:var(--muted); }
+    .small{ font-size:13px; color:var(--muted2); }
+
+    /* Brands */
+    .brand-card{
+      grid-column: span 4;
+      padding:18px;
+      display:flex; flex-direction:column; gap:10px;
+      position:relative; overflow:hidden;
+    }
+    .brand-card::after{
+      content:"";
+      position:absolute; inset:auto -120px -140px auto;
+      width:240px; height:240px;
+      border-radius:999px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(251,247,239,.22), rgba(251,247,239,0)),
+        linear-gradient(135deg, rgba(240,210,122,.28), rgba(212,175,55,.18), rgba(166,124,0,.10));
+      filter: blur(1px);
+      opacity:.85;
+      transform: rotate(12deg);
+      pointer-events:none;
+    }
+    .brand-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; }
+    .badge{
+      font-size:11px;
+      color:#101010;
+      background: linear-gradient(135deg, rgba(240,210,122,.95), rgba(212,175,55,.85), rgba(166,124,0,.70));
+      padding:7px 10px;
+      border-radius:999px;
+      font-weight:900;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      box-shadow: 0 14px 45px rgba(212,175,55,.12);
+    }
+    .brand-name{ margin:0; font-size:18px; letter-spacing:.02em; position:relative; }
+    .brand-desc{ margin:0; color:var(--muted); font-size:13px; position:relative; max-width: 52ch; }
+    .brand-tags{ display:flex; flex-wrap:wrap; gap:8px; position:relative; }
+    .tag{
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid rgba(240,210,122,.14);
+      background:rgba(0,0,0,.16);
+      padding:8px 10px;
+      border-radius:999px;
+    }
+
+    /* Offerings */
+    .offer{ grid-column: span 6; display:flex; gap:14px; padding:18px; }
+    .icon{
+      width:44px; height:44px; border-radius:16px;
+      background:rgba(251,247,239,.05);
+      border:1px solid rgba(240,210,122,.16);
+      display:flex; align-items:center; justify-content:center;
+      flex:0 0 auto;
+    }
+    .offer h3{ margin:2px 0 6px; font-size:16px; }
+    .offer p{ margin:0; color:var(--muted); font-size:13px; }
+
+    /* About */
+    .about-left{ grid-column: span 7; }
+    .about-right{ grid-column: span 5; }
+    .about-points{ margin:14px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+    .about-points li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px;
+      border-radius:18px;
+      border:1px solid rgba(240,210,122,.14);
+      background:rgba(0,0,0,.16);
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Contact */
+    .contact-card{
+      grid-column: span 12;
+      padding:22px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .contact-card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(720px 260px at 10% 20%, rgba(240,210,122,.14), transparent 62%),
+        radial-gradient(720px 260px at 80% 10%, rgba(212,175,55,.18), transparent 62%);
+      pointer-events:none;
+    }
+    .contact-left, .contact-right{ position:relative; }
+
+    form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+    .field{ display:flex; flex-direction:column; gap:8px; }
+    label{ font-size:12px; color:var(--muted2); }
+    input, textarea, select{
+      width:100%;
+      border-radius:14px;
+      border:1px solid rgba(240,210,122,.16);
+      background:rgba(0,0,0,.22);
+      color:var(--text);
+      padding:12px 12px;
+      outline:none;
+    }
+    textarea{ min-height:120px; resize:vertical; grid-column: span 2; }
+    .full{ grid-column: span 2; }
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(240,210,122,.55);
+      box-shadow: 0 0 0 4px rgba(212,175,55,.12);
+    }
+    .contact-box{
+      border-radius:22px;
+      border:1px solid rgba(240,210,122,.14);
+      background:rgba(0,0,0,.18);
+      padding:16px;
+      display:grid;
+      gap:12px;
+    }
+    .contact-row{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:12px;
+      border-radius:18px;
+      border:1px solid rgba(240,210,122,.14);
+      background:rgba(251,247,239,.03);
+    }
+    .contact-row strong{ display:block; }
+    .contact-row a{ color:var(--text); text-decoration:underline; text-decoration-color: rgba(251,247,239,.28); }
+    .contact-row a:hover{ text-decoration-color: rgba(240,210,122,.65); }
+
+    footer{
+      padding:26px 0 40px;
+      border-top:1px solid rgba(251,247,239,.08);
+      color:var(--muted2);
+    }
+    .footer-grid{
+      display:flex; justify-content:space-between; align-items:flex-start; gap:18px;
+      flex-wrap:wrap;
+    }
+    .footer-links{ display:flex; gap:12px; flex-wrap:wrap; }
+    .footer-links a{ padding:10px 12px; border-radius:14px; border:1px solid rgba(240,210,122,.14); background:rgba(251,247,239,.03); }
+    .footer-links a:hover{ background:rgba(251,247,239,.06); color:var(--text); }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .brand-card{ grid-column: span 6; }
+      .offer{ grid-column: span 12; }
+      .about-left{ grid-column: span 12; }
+      .about-right{ grid-column: span 12; }
+      .contact-card{ grid-template-columns: 1fr; }
+      nav ul{ display:none; }
+      .burger{ display:inline-flex; align-items:center; justify-content:center; }
+      .mobile{ display:none; }
+      .mobile.open{ display:block; }
+    }
+    @media (max-width: 640px){
+      .container{ width:min(var(--max), calc(100% - 34px)); }
+      .brand-card{ grid-column: span 12; }
+      .stat-grid{ grid-template-columns:1fr; }
+      form{ grid-template-columns: 1fr; }
+      textarea{ grid-column: span 1; }
+      .full{ grid-column: span 1; }
+      .hero{ padding-top:42px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brandmark" href="#top" aria-label="Willup Cosmetic Home">
+          <!-- IMPORTANT:
+               Save your logo file next to this HTML as: willup-logo.jpg
+               (or change the src to match your filename) -->
+          <img class="logo-img" src="willup-logo.jpg" alt="Willup Cosmetic logo" />
+          <div>
+            <strong>Willup Cosmetic</strong>
+            <span>Professional beauty distribution</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul>
+            <li><a href="#brands">Brands</a></li>
+            <li><a href="#offerings">What we do</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn" href="mailto:sales@willupcosmetic.com">Email</a>
+          <a class="btn btn-primary" href="#contact">Request pricing</a>
+          <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile" id="mobileMenu">
+        <a href="#brands">Brands</a>
+        <a href="#offerings">What we do</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>Wholesale beauty & haircare — gold-class presentation</span>
+            </div>
+
+            <h1>Luxury look. Real wholesale supply.</h1>
+            <p>
+              We supply professional haircare and beauty products for salons, barbershops, retailers, and resellers.
+              Fast quotes, clean process, consistent inventory.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">Get a wholesale quote</a>
+              <a class="btn" href="#brands">Browse brands</a>
+            </div>
+
+            <div class="sub-actions">
+              <a href="mailto:sales@willupcosmetic.com" aria-label="Email sales">
+                <span aria-hidden="true">✉️</span>
+                <span>sales@willupcosmetic.com</span>
+              </a>
+              <a href="tel:+14707849252" aria-label="Call phone number">
+                <span aria-hidden="true">📞</span>
+                <span>470-784-9252</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-card">
+            <div class="hero-card-inner">
+              <div class="hero-logo">
+                <img src="willup-logo.jpg" alt="Willup Cosmetic" />
+                <div>
+                  <strong>WILLUP COSMETIC</strong>
+                  <span>Professional distribution</span>
+                </div>
+              </div>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <strong>5</strong>
+                  <span>Brands available</span>
+                </div>
+                <div class="stat">
+                  <strong>Wholesale</strong>
+                  <span>Salon & reseller pricing</span>
+                </div>
+                <div class="stat">
+                  <strong>Fast</strong>
+                  <span>Same-day responses</span>
+                </div>
+                <div class="stat">
+                  <strong>Reliable</strong>
+                  <span>Fulfillment focus</span>
+                </div>
+              </div>
+
+              <div class="mini-list" aria-label="Key advantages">
+                <div class="mini-item">
+                  <span class="check" aria-hidden="true">✓</span>
+                  <span><strong>Brand mix that sells:</strong> salon + barber + retail-friendly lines.</span>
+                </div>
+                <div class="mini-item">
+                  <span class="check" aria-hidden="true">✓</span>
+                  <span><strong>Simple ordering:</strong> you request → we quote → you approve.</span>
+                </div>
+                <div class="mini-item">
+                  <span class="check" aria-hidden="true">✓</span>
+                  <span><strong>Practical support:</strong> bundles and SKU guidance when needed.</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="brands">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Brands we carry</h2>
+            <p>Professional lines for repair, styling, and men’s grooming.</p>
+          </div>
+          <a class="btn" href="#contact">Ask for a catalog</a>
+        </div>
+
+        <div class="grid">
+          <article class="card brand-card" aria-label="Abril Nature">
+            <div class="brand-top">
+              <h3 class="brand-name">Abril Nature</h3>
+              <span class="badge">Pro</span>
+            </div>
+            <p class="brand-desc">Advanced hair treatments and salon care for repair, smoothing, and shine routines.</p>
+            <div class="brand-tags">
+              <span class="tag">Treatments</span>
+              <span class="tag">Repair</span>
+              <span class="tag">Salon results</span>
+            </div>
+          </article>
+
+          <article class="card brand-card" aria-label="Recamler">
+            <div class="brand-top">
+              <h3 class="brand-name">Recamler</h3>
+              <span class="badge">Value</span>
+            </div>
+            <p class="brand-desc">Everyday essentials with strong sell-through for retail shelves and volume buyers.</p>
+            <div class="brand-tags">
+              <span class="tag">Daily care</span>
+              <span class="tag">Masks</span>
+              <span class="tag">Retail-friendly</span>
+            </div>
+          </article>
+
+          <article class="card brand-card" aria-label="RG Cosmetic">
+            <div class="brand-top">
+              <h3 class="brand-name">RG Cosmetic</h3>
+              <span class="badge">Care</span>
+            </div>
+            <p class="brand-desc">Hair & beauty essentials that fit both salon backbar and retail display.</p>
+            <div class="brand-tags">
+              <span class="tag">Essentials</span>
+              <span class="tag">Backbar</span>
+              <span class="tag">Bundles</span>
+            </div>
+          </article>
+
+          <article class="card brand-card" aria-label="Gentleman Republic">
+            <div class="brand-top">
+              <h3 class="brand-name">Gentleman Republic</h3>
+              <span class="badge">Barber</span>
+            </div>
+            <p class="brand-desc">Men’s grooming and barber staples — styling, finishing, and shop-ready presentation.</p>
+            <div class="brand-tags">
+              <span class="tag">Grooming</span>
+              <span class="tag">Barber</span>
+              <span class="tag">Styling</span>
+            </div>
+          </article>
+
+          <article class="card brand-card" aria-label="Alfaparf">
+            <div class="brand-top">
+              <h3 class="brand-name">Alfaparf</h3>
+              <span class="badge">Premium</span>
+            </div>
+            <p class="brand-desc">High-performance professional haircare with premium positioning and salon trust.</p>
+            <div class="brand-tags">
+              <span class="tag">Professional</span>
+              <span class="tag">Premium</span>
+              <span class="tag">Salon</span>
+            </div>
+          </article>
+
+          <article class="card brand-card" aria-label="Need something specific">
+            <div class="brand-top">
+              <h3 class="brand-name">Need something specific?</h3>
+              <span class="badge">Ask</span>
+            </div>
+            <p class="brand-desc">Send SKUs + quantities. We reply with availability and pricing.</p>
+            <div class="brand-tags">
+              <span class="tag">Wholesale quotes</span>
+              <span class="tag">Catalog request</span>
+              <span class="tag">Fast response</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="offerings">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>What we do</h2>
+            <p>Distribution built for salons, barbershops, online sellers, and retail stores.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card offer">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M7 7h10v10H7V7Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M4 10V6a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 14v4a2 2 0 0 1-2 2h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Wholesale supply</h3>
+              <p>Competitive pricing for volume orders. We can suggest bundles based on your customer profile.</p>
+            </div>
+          </div>
+
+          <div class="card offer">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M12 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M7 8l5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7 16l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Fast quotes</h3>
+              <p>Send a list of items + quantities. We respond with pricing, availability, and next steps.</p>
+            </div>
+          </div>
+
+          <div class="card offer">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Catalog & SKU guidance</h3>
+              <p>We recommend a starter set that sells and avoids dead inventory.</p>
+            </div>
+          </div>
+
+          <div class="card offer">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M3 21l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 17a5 5 0 1 0-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 10l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Partner mindset</h3>
+              <p>Clear communication, clean process, and repeat-business focus.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>About Willup Cosmetic</h2>
+            <p>Professional brands that move — with a simple, responsive supply workflow.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card pad about-left">
+            <h3 style="margin:0 0 10px;">Built for salons, barbers & resellers</h3>
+            <p class="muted" style="margin:0;">
+              No fluff — you need inventory you can trust and a supplier who replies.
+            </p>
+
+            <ul class="about-points">
+              <li><span class="check" aria-hidden="true">✓</span> Straight answers on availability and lead times.</li>
+              <li><span class="check" aria-hidden="true">✓</span> Brand mix that covers repair, styling, and men’s grooming.</li>
+              <li><span class="check" aria-hidden="true">✓</span> Quote-first workflow: you approve before anything moves.</li>
+            </ul>
+          </div>
+
+          <div class="card pad about-right">
+            <h3 style="margin:0 0 10px;">Popular categories</h3>
+            <p class="small" style="margin:0 0 14px;">Quick guide for quote requests.</p>
+
+            <div class="mini-list">
+              <div class="mini-item"><span class="check" aria-hidden="true">✓</span> Shampoos & conditioners</div>
+              <div class="mini-item"><span class="check" aria-hidden="true">✓</span> Masks & deep treatments</div>
+              <div class="mini-item"><span class="check" aria-hidden="true">✓</span> Styling (wax, paste, sprays)</div>
+              <div class="mini-item"><span class="check" aria-hidden="true">✓</span> Barber grooming essentials</div>
+              <div class="mini-item"><span class="check" aria-hidden="true">✓</span> Premium salon lines</div>
+            </div>
+
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-primary" href="#contact">Request pricing</a>
+              <a class="btn" href="tel:+14707849252">Call now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contact</h2>
+            <p>Send your list of products + quantities. We’ll reply with availability and pricing.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card contact-card">
+            <div class="contact-left">
+              <h3 style="margin:0 0 6px;">Request a quote</h3>
+              <p class="muted" style="margin:0;">
+                Fill the form and it opens your email client with a ready-to-send message (no server needed).
+              </p>
+
+              <form id="quoteForm" autocomplete="on">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input id="name" name="name" placeholder="Your name" required />
+                </div>
+
+                <div class="field">
+                  <label for="company">Company</label>
+                  <input id="company" name="company" placeholder="Salon / Store / Online shop" />
+                </div>
+
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="you@company.com" required />
+                </div>
+
+                <div class="field">
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" type="tel" placeholder="(###) ###-####" />
+                </div>
+
+                <div class="field full">
+                  <label for="brand">Interested brands</label>
+                  <select id="brand" name="brand">
+                    <option value="Multiple / Not sure">Multiple / Not sure</option>
+                    <option value="Abril Nature">Abril Nature</option>
+                    <option value="Recamler">Recamler</option>
+                    <option value="RG Cosmetic">RG Cosmetic</option>
+                    <option value="Gentleman Republic">Gentleman Republic</option>
+                    <option value="Alfaparf">Alfaparf</option>
+                  </select>
+                </div>
+
+                <div class="field full">
+                  <label for="message">What do you need?</label>
+                  <textarea id="message" name="message" placeholder="Example: Alfaparf mask 500ml (12 units), Gentleman Republic matte paste (24 units), etc." required></textarea>
+                </div>
+
+                <div class="field full" style="display:flex; gap:10px; flex-direction:row; align-items:center; flex-wrap:wrap;">
+                  <button class="btn btn-primary" type="submit">Send quote request</button>
+                  <a class="btn" href="mailto:sales@willupcosmetic.com?subject=Catalog%20Request&body=Hello%2C%0A%0APlease%20send%20me%20your%20latest%20catalog%20and%20wholesale%20pricing.%0A%0AThank%20you!">Request catalog</a>
+                </div>
+              </form>
+
+              <p class="small" style="margin:14px 0 0;">
+                Tip: If you already have a SKU list, paste it into the message box. Faster quote.
+              </p>
+            </div>
+
+            <div class="contact-right">
+              <div class="contact-box" aria-label="Direct contact details">
+                <div class="contact-row">
+                  <div class="icon" aria-hidden="true" style="width:40px;height:40px;border-radius:14px;">
+                    <span style="font-size:18px;">✉️</span>
+                  </div>
+                  <div>
+                    <strong>Email</strong>
+                    <div class="small"><a href="mailto:sales@willupcosmetic.com">sales@willupcosmetic.com</a></div>
+                  </div>
+                </div>
+
+                <div class="contact-row">
+                  <div class="icon" aria-hidden="true" style="width:40px;height:40px;border-radius:14px;">
+                    <span style="font-size:18px;">📞</span>
+                  </div>
+                  <div>
+                    <strong>Phone</strong>
+                    <div class="small"><a href="tel:+14707849252">470-784-9252</a></div>
+                  </div>
+                </div>
+
+                <div class="contact-row">
+                  <div class="icon" aria-hidden="true" style="width:40px;height:40px;border-radius:14px;">
+                    <span style="font-size:18px;">⚡</span>
+                  </div>
+                  <div>
+                    <strong>What to include</strong>
+                    <div class="small">Brands, quantities, shipping destination, and timeline.</div>
+                  </div>
+                </div>
+
+                <div class="contact-row">
+                  <div class="icon" aria-hidden="true" style="width:40px;height:40px;border-radius:14px;">
+                    <span style="font-size:18px;">🧾</span>
+                  </div>
+                  <div>
+                    <strong>Wholesale</strong>
+                    <div class="small">For salons, barbershops, stores, and resellers.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:14px;">
+                <a class="btn" style="width:100%; justify-content:center;" href="#brands">See brands again</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img class="logo-img" src="willup-logo.jpg" alt="Willup Cosmetic logo" style="width:34px;height:34px;border-radius:14px;" />
+              <div>
+                <strong style="letter-spacing:.12em; text-transform:uppercase; font-size:13px;">Willup Cosmetic</strong>
+                <div class="small">Professional beauty distribution</div>
+              </div>
+            </div>
+            <div class="small" style="margin-top:10px;">
+              © <span id="year"></span> Willup Cosmetic. All rights reserved.
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <a href="#brands">Brands</a>
+            <a href="#offerings">What we do</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Mobile menu toggle
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function setMenu(open){
+      mobileMenu.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+    }
+
+    burger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.contains('open');
+      setMenu(!isOpen);
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => setMenu(false));
+    });
+
+    // Quote form -> opens email client with prefilled content
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const company = document.getElementById('company').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const brand = document.getElementById('brand').value;
+      const message = document.getElementById('message').value.trim();
+
+      const subject = `Wholesale Quote Request - ${brand}`;
+      const body =
+`Hello Willup Cosmetic,
+
+My name: ${name}
+Company: ${company || "N/A"}
+Email: ${email}
+Phone: ${phone || "N/A"}
+
+Interested brand(s): ${brand}
+
+Request:
+${message}
+
+Thank you,
+${name}`;
+
+      const mailto = `mailto:sales@willupcosmetic.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
